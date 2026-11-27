@@ -650,6 +650,48 @@ async function collectionDownloadOwnedPicture(){
   button.disabled=false;button.textContent=old;
  }
 }
+// GPT 제출용: 이미지 인식 없이 전체 도감의 O 체크와 고유 ID를 모두 저장.
+function collectionDownloadForGPT(){
+ const rows=collectionRows(),sinners=collectionSinners();
+ if(!rows.length){toast('인격·E.G.O 목록을 불러오지 못했습니다');return}
+ const sinnerNames=Object.fromEntries(sinners.map(s=>[s.id,s.name]));
+ const knownIds=new Set(rows.map(r=>r.id));
+ const records=rows.map(r=>({
+  id:r.id,sinnerId:r.sinner,sinner:sinnerNames[r.sinner]||r.sinner,
+  kind:r.kind==='identity'?'인격':'E.G.O',rarity:r.rarity,
+  name:r.name,base:!!r.base,owned:collectionOwned(r)
+ }));
+ const owned=records.filter(r=>r.owned);
+ const unknownSavedOwnedIds=Object.keys(state.collectionOwned||{}).filter(id=>state.collectionOwned[id]===true&&!knownIds.has(id)).sort();
+ const count=(items,k)=>items.filter(r=>r.kind===k).length;
+ const payload={
+  format:'limbus-gpt-collection',version:1,
+  exportedAt:new Date().toISOString(),
+  source:'림버스 개인 보유 도감의 브라우저 O 체크',
+  scope:'모든 수감자·인격(1/2/3성)·E.G.O (현재 화면 필터와 사진 저장 옵션 무관)',
+  howToRead:'records의 owned=true는 보유, false는 미보유입니다. 기본 지급 항목은 항상 보유로 계산합니다. 도감에 없는 최신 캐릭터는 포함되지 않습니다.',
+  summary:{
+   total:records.length,owned:owned.length,
+   identity:{total:count(records,'인격'),owned:count(owned,'인격')},
+   ego:{total:count(records,'E.G.O'),owned:count(owned,'E.G.O')},
+   identity3StarOwned:owned.filter(r=>r.kind==='인격'&&r.rarity===3).length,
+   bySinner:sinners.map(s=>({
+    sinnerId:s.id,sinner:s.name,
+    identityOwned:owned.filter(r=>r.sinnerId===s.id&&r.kind==='인격').length,
+    egoOwned:owned.filter(r=>r.sinnerId===s.id&&r.kind==='E.G.O').length
+   }))
+  },
+  unknownSavedOwnedIds,
+  records
+ };
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ const date=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Seoul'});
+ a.href=url;a.download='limbus-gpt-owned-'+date+'.json';
+ document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),5000);
+ toast('GPT 제출용 저장 완료: 인격 '+payload.summary.identity.owned+'종 · E.G.O '+payload.summary.ego.owned+'종'+(unknownSavedOwnedIds.length?' · 미등록 ID '+unknownSavedOwnedIds.length+'개':''));
+}
 async function collectionSave(){await action('meta','put',{id:'collectionOwnedV1',values:state.collectionOwned||{}})}
 function wireCollection(){
  const sinners=collectionSinners();
@@ -715,6 +757,7 @@ function wireCollection(){
    e.preventDefault();collectionPreviewClose();
   }
  });
+ $('collectionDownloadForGPT').addEventListener('click',collectionDownloadForGPT);
  $('collectionCopy').addEventListener('click',async()=>{
   const rows=collectionRows().filter(r=>collectionOwned(r)&&!r.base),sinners=collectionSinners();
   const txt='림버스 컴퍼니 보유 목록\n인격 '+collectionRows().filter(r=>r.kind==='identity'&&collectionOwned(r)).length+' / 195 · E.G.O '+collectionRows().filter(r=>r.kind==='ego'&&collectionOwned(r)).length+' / 117\n\n'+sinners.map(s=>s.name+'\n'+rows.filter(r=>r.sinner===s.id).map(r=>'- ['+(r.kind==='identity'?'인격':'E.G.O')+'] '+r.name).join('\n')).join('\n\n');
