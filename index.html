@@ -258,8 +258,7 @@
 
     <div id="pageCollection" hidden>
       <div class="hero"><div><div class="eyebrow">IDENTITY &amp; E.G.O COLLECTION</div><h1>내 보유 인격 · E.G.O</h1><p>실제 게임 카드 일러스트로 수감자별 보유 현황을 확인하고, 카드를 눌러 체크하세요.<br>체크 상태는 현재 브라우저에 저장되며 상단 백업·불러오기에 포함됩니다.</p></div><div class="collection-topstats"><div class="stat"><strong id="collectionIdCount">0 / 195</strong><span>보유 인격</span></div><div class="stat"><strong id="collectionEgoCount">0 / 117</strong><span>보유 E.G.O</span></div></div></div>
-      <div id="collectionMode" class="collection-filter-line"><button class="collection-filter selected" data-collection-kind="identity" type="button">인격</button><button class="collection-filter" data-collection-kind="ego" type="button">E.G.O</button></div>
-      <div id="collectionSinnerTabs" class="collection-filter-line" aria-label="수감자 선택"></div>
+            <div id="collectionSinnerTabs" class="collection-filter-line" aria-label="수감자 선택"></div>
       <div id="collectionOwnershipFilters" class="collection-filter-line"><button class="collection-filter selected" data-collection-owner="all" type="button">전체</button><button class="collection-filter" data-collection-owner="owned" type="button">보유만</button><button class="collection-filter" data-collection-owner="unowned" type="button">미보유만</button></div>
       <div class="collection-toolbar"><input id="collectionSearch" placeholder="인격 · E.G.O 이름 검색" aria-label="보유 도감 이름 검색"><select id="collectionRarity" aria-label="등급 선택"><option value="">전체 등급</option><option value="3">3성</option><option value="2">2성</option><option value="1">1성</option></select><select id="collectionSort" aria-label="정렬"><option value="sinner">수감자별 · 최신순</option><option value="name">이름순</option></select><button type="button" class="btn small" id="collectionClearFilters">필터 초기화</button></div>
       <div class="collection-export-panel" id="collectionExportPanel" aria-label="보유 사진 저장 설정">
@@ -272,6 +271,7 @@
       <div class="toolbar"><div><div class="section-title" id="collectionStatus">보유 현황</div><div class="subtext" id="collectionVisible"></div></div><div class="top-actions"><button class="btn small primary" id="collectionDownloadPicture" type="button" title="선택한 보유 항목을 PNG로 만들고 미리 본 뒤 저장합니다.">▧ 보유 사진 미리보기</button><button class="btn small" id="collectionCopy" type="button">보유 목록 복사</button></div></div>
       
        <div id="personalShardSnapshot" class="collection-inventory" aria-live="polite"></div>
+       <div id="collectionMode" class="collection-filter-line"><button class="collection-filter selected" data-collection-kind="identity" type="button">인격</button><button class="collection-filter" data-collection-kind="ego" type="button">E.G.O</button></div>
        <div id="collectionGrid" class="collection-grid" aria-live="polite"></div>
       <p class="collection-footnote">인격 195종·E.G.O 117종 기준. 기본 지급 항목은 보유로 고정됩니다. 모든 카드에 게임 내 일러스트 출처를 연결했으며, 외부 이미지 제공처에서 연결에 실패하면 이미지 미등록 안내가 표시됩니다. 카드는 Project Moon 게임 내 일러스트를 사용하며, 자료 출처는 <a href="https://github.com/raphon-create/limbus-tracker" target="_blank" rel="noopener noreferrer">인격 사진 자료</a> · <a href="https://github.com/eldritchtools/limbus-shared-library" target="_blank" rel="noopener noreferrer">E.G.O 사진 자료</a> · <a href="https://limbuscompany.wiki.gg/wiki/Category:E.G.O_Images" target="_blank" rel="noopener noreferrer">최신 E.G.O 이미지</a> · <a href="https://limbusdeck.com/ko/database/identities" target="_blank" rel="noopener noreferrer">최신 인격 이미지</a>입니다.</p>
     </div>
